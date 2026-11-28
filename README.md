@@ -53,9 +53,19 @@ A full-stack Goat Farm Management web app built with React, Node.js, Express, an
    ```
 
 The app runs at http://localhost:3000.
+
 ## Project Structure
 - `public/`: static files and HTML template
 - `src/`: React frontend (pages, components)
 - `server/`: Node.js and Express backend, MySQL connection
+
+## Future Improvements
+- Add automated tests
+- Add SMS or email reminders for vaccinations
+- Add data export to PDF and Excel
+
+## License
+This project is licensed under the MIT License. See the `LICENSE` file for details.
+
 ## Author
 Tushar Madane
