@@ -1,55 +1,24 @@
-# GoatFarm Pro 🐐
 
-A full-stack goat farm management web application designed to simplify farm operations. Manage goat records, breeding activities, pregnancy tracking, vaccination schedules, and farm finances in one place.
+# 🐐 GoatFarm Pro
 
-Built using **React.js, Node.js, Express.js, and MySQL**.
+A full-stack goat farm management application built to simplify day-to-day farm operations. Manage goat records, groups, breeding activities, pregnancy tracking, vaccination schedules, and farm finances from one place.
 
-![React](https://img.shields.io/badge/Frontend-React-61DAFB?logo=react&logoColor=white)
-![Node.js](https://img.shields.io/badge/Backend-Node.js-339933?logo=node.js&logoColor=white)
-![Express](https://img.shields.io/badge/Framework-Express-000000?logo=express&logoColor=white)
-![MySQL](https://img.shields.io/badge/Database-MySQL-4479A1?logo=mysql&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-green)
-
----
-
-## 📌 Table of Contents
-
-- [Overview](#overview)
-- [Features](#features)
-- [Screenshots](#screenshots)
-- [Tech Stack](#tech-stack)
-- [Application Pages](#application-pages)
-- [Getting Started](#getting-started)
-- [Project Structure](#project-structure)
-- [Future Improvements](#future-improvements)
-- [Contributing](#contributing)
-- [License](#license)
-- [Author](#author)
+**Technology:** React.js, Node.js, Express.js, MySQL, and REST APIs.
 
 ## 🚀 Overview
 
-GoatFarm Pro is a full-stack web application developed to help goat farm owners manage their daily farm activities efficiently.
-
-The application provides a centralized platform to maintain goat information, monitor breeding and pregnancy cycles, manage vaccinations, and track income and expenses.
+GoatFarm Pro provides a centralized platform for goat farm owners to maintain farm records, monitor breeding and pregnancy cycles, manage vaccination information, and track income and expenses.
 
 ## ✨ Features
 
-- **Goat Management:** Add, view, update, and delete goat records with detailed information.
-- **Group Management:** Organize goats into groups and monitor their breeding cycles.
-- **Breeding Management:** Record breeding activities and track breeding history.
-- **Pregnancy Tracking:** Monitor pregnancy status and related records.
+- **Goat Management:** Create, view, update, and delete goat records.
+- **Group Management:** Organize goats into groups and monitor breeding cycles.
+- **Breeding Management:** Record breeding activities and maintain breeding history.
+- **Pregnancy Tracking:** Track pregnancy status and related records.
 - **Vaccination Management:** Maintain vaccination records and track upcoming vaccinations.
 - **Financial Management:** Record farm income and expenses and calculate net profit.
-- **Dashboard:** View monthly financial charts, breed distribution, farm statistics, and recently added goats.
-- **User Authentication:** User registration and login functionality.
-
-## 📸 Screenshots
-
-Add your project screenshots inside the `screenshots/` folder.
-
-| Dashboard | Goat Management | Finance |
-|---|---|---|
-| ![Dashboard](screenshots/dashboard.png) | ![Goats](screenshots/goats.png) | ![Finance](screenshots/finance.png) |
+- **Dashboard:** View farm statistics, monthly financial charts, breed distribution, and recently added goats.
+- **User Authentication:** Register and log in to the application.
 
 ## 🛠️ Tech Stack
 
@@ -60,7 +29,7 @@ Add your project screenshots inside the `screenshots/` folder.
 | Framework | Express.js |
 | Database | MySQL |
 | API | REST API |
-| Version Control | Git & GitHub |
+| Version Control | Git and GitHub |
 
 ## 📄 Application Pages
 
@@ -68,28 +37,23 @@ Add your project screenshots inside the `screenshots/` folder.
 |---|---|
 | `/login` | User login and registration |
 | `/dashboard` | Farm statistics, charts, and recent activities |
-| `/goats` | Add, view, update, and delete goat records |
+| `/goats` | Goat record management |
 | `/finance` | Income and expense management |
 | `/vaccinations` | Vaccination records and schedules |
 | `/settings` | Profile and notification settings |
 
 ## ⚙️ Getting Started
 
-Follow these instructions to run the project locally.
-
 ### Prerequisites
 
-Install the following software:
+- Node.js v16 or later
+- MySQL Server or XAMPP
+- Git
 
-- [Node.js](https://nodejs.org/) (v16 or later)
-- [MySQL](https://www.mysql.com/) or [XAMPP](https://www.apachefriends.org/)
-- [Git](https://git-scm.com/)
-
-### 1. Clone the Repository
+### 1. Clone Repository
 
 ```bash
 git clone https://github.com/madane-tushar/goat-farm-management.git
-
 cd goat-farm-management
 ```
 
@@ -97,25 +61,22 @@ cd goat-farm-management
 
 ```bash
 cd server
-
 npm install
 ```
 
-Create the environment configuration file:
+Create `.env` file:
 
-```bash
-cp .env.example .env
-```
-
-For Windows CMD:
-
+**Windows CMD**
 ```cmd
 copy .env.example .env
 ```
 
-Configure your MySQL database credentials inside `server/.env`.
+**Linux/macOS**
+```bash
+cp .env.example .env
+```
 
-Example:
+Configure `server/.env`:
 
 ```env
 DB_HOST=localhost
@@ -125,19 +86,17 @@ DB_NAME=goat_farm
 PORT=5000
 ```
 
-Use the environment variable names expected by your backend code.
-
 ### 3. Database Setup
 
-Start MySQL using XAMPP or your installed MySQL server.
+Start MySQL using XAMPP or MySQL Server.
 
-Create the database:
+Create database:
 
 ```sql
 CREATE DATABASE goat_farm;
 ```
 
-Import the project database schema or SQL file if one is provided.
+Import the project's SQL schema if available.
 
 ### 4. Start Backend Server
 
@@ -145,23 +104,21 @@ Import the project database schema or SQL file if one is provided.
 node index.js
 ```
 
-The backend server will start on the configured port.
-
 ### 5. Frontend Setup
 
-Open a new terminal and navigate to the project root:
+Open another terminal in the project root:
 
 ```bash
 npm install
 ```
 
-Start the React application:
+For Create React App:
 
 ```bash
 npm start
 ```
 
-If your project uses Vite, run the script configured in `package.json`, such as:
+For Vite:
 
 ```bash
 npm run dev
@@ -169,41 +126,37 @@ npm run dev
 
 Open the local URL displayed in your terminal.
 
-For Create React App, the default URL is:
-
-```text
-http://localhost:3000
-```
-
 ## 📁 Project Structure
 
 ```text
 goat-farm-management/
-│
 ├── public/
-│   └── Static files and HTML template
-│
 ├── src/
 │   ├── components/
 │   ├── pages/
 │   ├── assets/
 │   └── App.js
-│
 ├── server/
 │   ├── routes/
 │   ├── controllers/
 │   ├── config/
 │   ├── index.js
 │   └── .env.example
-│
 ├── screenshots/
-│
 ├── package.json
 ├── README.md
 └── LICENSE
 ```
 
-*Note: This is a suggested high-level structure. Actual folders may differ depending on your implementation.*
+## 📸 Screenshots
+
+Add actual application screenshots inside the `screenshots/` folder.
+
+```md
+![Dashboard](screenshots/dashboard.png)
+![Goat Management](screenshots/goat-management.png)
+![Finance](screenshots/finance.png)
+```
 
 ## 🔮 Future Improvements
 
@@ -212,21 +165,21 @@ goat-farm-management/
 - [ ] PDF and Excel report generation.
 - [ ] Role-based access control for farm staff.
 - [ ] Advanced farm analytics and reporting.
-- [ ] Mobile responsive improvements.
+- [ ] Mobile responsiveness improvements.
 
 ## 🤝 Contributing
 
 Contributions are welcome!
 
-1. Fork this repository.
-2. Create a new feature branch.
+1. Fork the repository.
+2. Create a feature branch.
 3. Make your changes.
 4. Commit and push your changes.
-5. Submit a Pull Request.
+5. Submit a pull request.
 
 ## 📜 License
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License. See the `LICENSE` file for details.
 
 ## 👨‍💻 Author
 
@@ -234,9 +187,9 @@ This project is licensed under the MIT License. See the [LICENSE](LICENSE) file 
 
 Full Stack Developer | React.js | Node.js | Express.js | MySQL
 
-- **GitHub:** [@madane-tushar](https://github.com/madane-tushar)
-- **LinkedIn:** [Tushar Madane](https://www.linkedin.com/in/tushar-madane-a307a429a)
-- **Email:** [Mr.madanetushar@gmail.com](mailto:Mr.madanetushar@gmail.com)
+- GitHub: [@madane-tushar](https://github.com/madane-tushar)
+- LinkedIn: Tushar Madane
+- Email: Mr.madanetushar@gmail.com
 
 ---
 
